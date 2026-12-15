@@ -96,7 +96,17 @@ python3 -I -B sim/web_bridge.py path/to/firmware.zip 8138 --demo
 ```bash
 cargo test                      # the protocol, the session and the simulated pedal's transport
 node web/check_art.js           # every model has a drawing and no two are alike (reads algorithm_50.xml if installed)
+node web/check_lettering.js     # no drawing needs a font: every text in them is a shape (needs web/glyphs.js, see below)
 ```
+
+#### The lettering of the drawings
+
+The names on the amps and pedals are written in fonts that only some computers have. So that the drawings look the same
+everywhere and no font has to be loaded for them, the lettering is turned into shapes: `web/bake/bake.js` (macOS only) writes every
+text of the drawings with the system's text engine and keeps the outline of each letter in `web/glyphs.js`; `art.js` draws those
+outlines. `web/glyphs.js` holds letter shapes of fonts that belong to others, so it is **not in this repository**
+(see [CREDITS.md](CREDITS.md)); without it the drawings write the same words as ordinary text, in whatever fonts the computer has.
+To make it again on a Mac: `node web/bake/bake.js` (Node and the Xcode command line tools).
 
 With a firmware file the tests also run the whole session on the simulated pedal:
 
@@ -111,7 +121,7 @@ AMPERO_SIM_FIRMWARE=path/to/firmware.bin cargo test --release -- --include-ignor
 | `proto/` | the USB protocol and the backup format, no dependencies |
 | `device/` | talking to the pedal (USB MIDI, or simulated); `examples/read_only.rs` reads without changing anything. The other examples are diagnostics and some can write: read their headers first |
 | `session/` | the editor's logic, shared by every screen |
-| `web/` | the screen (HTML, CSS, JavaScript), the drawings of the 209 models (`art.js`, `designs.js`, `gear.js`) |
+| `web/` | the screen (HTML, CSS, JavaScript), the drawings of the 209 models (`art.js`, `designs.js`, `gear.js`; `bake/` makes their lettering into shapes) |
 | `web-core/` | the protocol compiled to WebAssembly for the browser |
 | `desktop/` | the app (Tauri): the same screen, with the MIDI in Rust |
 | `site/` | the WordPress plugin of the project page: serves the editor at `/hsm-editor/app/` and styles the page |

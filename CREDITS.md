@@ -49,3 +49,8 @@ the editor shows the same credit next to the photo.
 * **Edo**, by Vic Fieger, 1001Fonts Free For Commercial Use License (`web/assets/fonts/edo-licence.txt`). The licence does not allow
   redistributing the font file, so it is **not** in this repository: get it from 1001fonts.com and save it as `web/assets/fonts/edo.ttf`
   to get the headings of the published editor. Without it the headings use Noto Sans.
+* **The lettering of the drawings** (the names on the amps and pedals) is written in fonts that come with macOS and Windows
+  (Futura, Copperplate, Snell Roundhand, SignPainter, Superclarendon, Brush Script, Georgia, Impact, DIN Condensed, the system monospace),
+  plus Edo and Noto Sans. The published editor does not load them: `web/bake/bake.js` writes each text once, on a Mac, and keeps only the
+  outlines of the letters in `web/glyphs.js`. That file is **not** in this repository, because the shapes belong to the makers of those
+  fonts; without it the drawings use ordinary text.

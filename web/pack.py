@@ -8,6 +8,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "dist", "web")
 FILES = ["index.html", "style.css", "credits.js", "gear.js", "art.js", "designs.js", "core.js", "ir.js", "notes.js", "ctrlexp.js", "mics.js", "cabsim.js", "session.js", "files.js", "app.js", "core.wasm"]
+# made on a Mac by bake/bake.js (the lettering of the drawings as shapes); left out of the public source, which then draws it as text
+OPTIONAL = ["glyphs.js"]
 FOLDERS = ["assets"]
 NEVER = (".xml", ".hsmbackup", ".bin", ".zip", ".env")
 
@@ -18,6 +20,11 @@ def main():
     os.makedirs(OUT)
     for name in FILES:
         shutil.copy2(os.path.join(HERE, name), os.path.join(OUT, name))
+    for name in OPTIONAL:
+        if os.path.exists(os.path.join(HERE, name)):
+            shutil.copy2(os.path.join(HERE, name), os.path.join(OUT, name))
+        else:
+            print("note: %s is missing, the drawings will write their lettering as text" % name)
     for name in FOLDERS:
         shutil.copytree(os.path.join(HERE, name), os.path.join(OUT, name), ignore=shutil.ignore_patterns(".*"))
     count = size = 0

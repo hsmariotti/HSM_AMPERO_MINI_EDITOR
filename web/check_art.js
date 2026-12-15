@@ -7,7 +7,7 @@ const path = require('path');
 const vm = require('vm');
 
 const INSTALLED = '/Library/Application Support/Hotone/Ampero Editor/File/algorithm_50.xml';
-const source = ['art.js', 'designs.js', 'gear.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n;\n');
+const source = ['glyphs.js', 'art.js', 'designs.js', 'gear.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n;\n');
 const lib = vm.runInNewContext(`${source}\n;({ art, DESIGNS, GEAR })`, { window: {} });
 
 let failed = 0;

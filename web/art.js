@@ -55,6 +55,66 @@ const FONTS = {
 const WIDE = { edo: 0.56, print: 0.5, hand: 0.42, brush: 0.44, round: 0.52, plate: 0.72, slab: 0.68, geo: 0.62, block: 0.54 };
 const WEIGHT = { edo: 400, hand: 600, brush: 400, round: 900, block: 400, geo: 700, plate: 700, slab: 800, print: 700 };
 
+// ---------- lettering as shapes ----------
+
+/** The outlines of the lettering (glyphs.js, written by bake/bake.js), if that file is there. */
+const LETTERS = typeof GLYPHS === 'undefined' ? null : GLYPHS;
+const cut = new Map();
+/** The outline of a letter as a list: a command letter, then its numbers (x, y, x, y ...). */
+function outline(id) {
+  let list = cut.get(id);
+  if (!list) {
+    list = LETTERS.l[id].match(/[MLQCZ]|-?[\d.]+/g).map(t => (/[A-Z]/.test(t) ? t : Number(t)));
+    cut.set(id, list);
+  }
+  return list;
+}
+
+/**
+ * How a text is written, as [width, letter, x, place in the text, ...]: as it was made in glyphs.js, or, for a text
+ * that was not (a name the player typed), letter by letter. Null when a letter is missing.
+ */
+function lettering(font, string, spacing) {
+  const baked = (spacing === 0 ? LETTERS.t : LETTERS.n)[font];
+  if (baked && baked[string]) return baked[string];
+  const single = LETTERS.t[font];
+  if (!single) return null;
+  const run = [0];
+  let place = 0;
+  for (const ch of string) {
+    const one = single[ch];
+    if (!one) return null;
+    for (let i = 1; i < one.length; i += 3) run.push(one[i], one[i + 1] + run[0], place);
+    run[0] += one[0];
+    place += ch.length;
+  }
+  return run;
+}
+
+/** The path of a text, centred on x, written on the baseline y. `squeeze` is the length it is made to fill (0: its own). */
+function inked(run, count, size, spacing, squeeze, x, y, transform, fill, extra, heavier = 0) {
+  const k = size / 1000;
+  const more = heavier * size;                 // a face with no bold of its own: a browser draws it twice, a little apart
+  const natural = run[0] * k + spacing * count + more * count;
+  const stretch = squeeze ? squeeze / natural : 1;
+  const start = x - natural * stretch / 2;
+  const r2 = v => Math.round(v * 100) / 100;
+  let d = '';
+  for (let i = 1; i < run.length; i += 3) {
+    for (const shift of more ? [0, more] : [0]) {
+      const ox = start + (run[i + 1] * k + run[i + 2] * (spacing + more) + shift) * stretch;
+      let isY = false, afterNumber = false;
+      for (const t of outline(run[i])) {
+        if (typeof t === 'string') { d += t; isY = afterNumber = false; continue; }
+        d += (afterNumber ? ' ' : '') + r2(isY ? y + t * k : ox + t * k * stretch);
+        isY = !isY;
+        afterNumber = true;
+      }
+    }
+  }
+  return `<path ${transform ? `transform="${transform}" ` : ''}d="${d}" fill="${fill}" ${extra}/>`;
+}
+
 let serial = 0;
 
 /** One drawing: it gathers shapes and paints, and keeps the box around all that was drawn. */
@@ -125,7 +185,16 @@ function sheet(name) {
     },
     text(x, y, string, size, fill, { font = 'sans', max = 0, transform = '', spacing = 0, extra = '' } = {}) {
       const wide = string.length * size * (WIDE[font] || 0.62);
-      const fit = max && wide > max ? ` textLength="${n1(max)}" lengthAdjust="spacingAndGlyphs"` : '';
+      const squeeze = max && wide > max;
+      // lettering as shapes, when glyphs.js has every letter of it: nothing to load, the same on every computer
+      const face = /font-style="italic"/.test(extra) ? font + '-i' : font;
+      const run = LETTERS && lettering(face, string, spacing);
+      if (run) {
+        parts.push(inked(run, string.length, size, spacing, squeeze ? max : 0, transform ? 0 : x, transform ? 0 : y,
+          transform && `translate(${n1(x)} ${n1(y)}) ${transform}`, fill, extra.replace(/\s*font-style="italic"/, ''), LETTERS.b[face] || 0));
+        return;
+      }
+      const fit = squeeze ? ` textLength="${n1(max)}" lengthAdjust="spacingAndGlyphs"` : '';
       const place = transform ? `transform="translate(${n1(x)} ${n1(y)}) ${transform}"` : `x="${n1(x)}" y="${n1(y)}"`;
       parts.push(`<text ${place} text-anchor="middle" font-family="${FONTS[font]}" font-size="${size}" font-weight="${WEIGHT[font] || 800}"` +
         ` letter-spacing="${spacing}" fill="${fill}"${fit} ${extra}>${esc(string)}</text>`);
