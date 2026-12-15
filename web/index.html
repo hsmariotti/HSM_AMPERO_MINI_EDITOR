@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSM Studio · Ampero Mini Editor</title>
+<meta name="description" content="A free editor for the Hotone Ampero Mini, in your browser or on your computer: presets, amps, cabinets, your own NAM captures and IRs, scenes and backups.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="landing">
+  <img src="assets/logo.webp" alt="HSM Studio" class="hero-logo">
+  <h1>Ampero Mini Editor</h1>
+  <p class="lead">Build your tones on a big screen: presets, amps, cabinets, your own NAM captures and IRs, scenes, and everything HSM STUDIO adds to the pedal.</p>
+  <div class="choices">
+    <article class="choice">
+      <h2>In your browser</h2>
+      <p>Nothing to install. Plug the pedal in with a USB cable and allow MIDI.</p>
+      <button class="gold" data-go="app">Open the editor</button>
+      <small>Chrome, Edge, Firefox or Opera. Safari cannot talk to USB MIDI.</small>
+    </article>
+    <article class="choice">
+      <h2>On your computer</h2>
+      <p>An app of its own, works without internet.</p>
+      <div class="systems" id="systems">
+        <button class="ghost" disabled>macOS<em>coming soon</em></button>
+        <button class="ghost" disabled>Windows<em>coming soon</em></button>
+        <button class="ghost" disabled>Linux<em>coming soon</em></button>
+      </div>
+      <small>Free. The official Ampero Editor keeps working as before.</small>
+      <small id="first-start"></small>
+    </article>
+  </div>
+  <p class="fine">Unofficial project, not affiliated with Hotone. Brand names belong to their owners and are used only to say which gear inspired a model. <button class="link" data-credits>Credits</button></p>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <button class="brand" data-go="landing" title="Start page"><img src="assets/logo.webp" alt="HSM Studio"><span>Ampero Mini Editor</span></button>
+    <nav id="tabs">
+      <button data-tab="presets" class="on">Presets</button>
+      <button data-tab="hsm">Global</button>
+      <button data-tab="files">IRs &amp; NAM</button>
+      <button data-tab="backup">Backup</button>
+    </nav>
+    <button class="link" data-credits>Credits</button>
+    <div class="status" id="status"><i></i>No pedal</div>
+  </header>
+
+  <main data-view="presets" class="presets">
+    <aside>
+      <div class="banks"><button data-bank="1" class="on">User</button><button data-bank="0">Factory</button></div>
+      <input id="search" type="search" placeholder="Search presets">
+      <ul id="list"></ul>
+    </aside>
+    <div class="work" id="gate" hidden></div>
+    <div class="work" id="desk" hidden>
+      <div class="head card">
+        <div class="patch" id="patch">P01-1</div>
+        <div class="title"><div class="namebox"><input id="name" maxlength="16" spellcheck="false" aria-label="Preset name"><span id="star" title="Changes not saved yet" hidden>*</span><span id="mirror" aria-hidden="true"></span></div><span id="dirty">saved</span></div>
+        <div class="meter" id="bpm"></div>
+        <button class="ghost" id="tap" title="Tap to set the tempo">TAP</button>
+        <div class="meter" id="volume"></div>
+        <button class="ghost" id="ctrlexp" title="CTRL switches, quick access knobs and the expression pedal">CTRL/EXP</button>
+        <div class="saves"><button class="link" id="save-as">Save to…</button><button class="gold" id="save">Save</button></div>
+      </div>
+      <div class="scenebar" id="scenebar" hidden>
+        <div class="scenes" id="scenes" hidden></div>
+        <div class="scene-tools" id="scene-tools" hidden></div>
+      </div>
+      <div class="board">
+        <div id="chain"></div>
+      </div>
+      <div class="editor card">
+        <div class="gear" id="gear"></div>
+        <div class="controls">
+          <div class="controls-head"><h2 id="block-title"></h2><button class="ghost" id="change">Change model</button></div>
+          <div id="params"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main data-view="hsm" class="settings" hidden></main>
+  <main data-view="files" class="settings" hidden></main>
+  <main data-view="backup" class="settings" hidden></main>
+</div>
+
+<dialog id="picker">
+  <div class="picker-head"><h2 id="picker-title"></h2><input id="picker-search" type="search" placeholder="Search by name or by the real gear"><button class="ghost" id="picker-close">Close</button></div>
+  <div id="picker-grid"></div>
+</dialog>
+<dialog id="ce" class="ce" aria-label="CTRL/EXP"></dialog>
+<dialog id="ask" class="small"></dialog>
+<dialog id="credits" class="small">
+  <h2>Credits</h2>
+  <p><b>Hotone.</b> The Ampero Mini and its firmware are made by Hotone Audio, which also publishes the USB protocol this editor speaks. The names of its effects, amplifiers and cabinets are Hotone's. This is an unofficial project, not made, endorsed or supported by Hotone. Model and parameter names are read from the official Ampero Editor installed on your computer; none of it is kept or shared here.</p>
+  <p>The drawings are our own.</p>
+  <p>Photos from Wikimedia Commons, resized. Typefaces: Noto Sans (SIL Open Font License) and Edo (by Vic Fieger, 1001Fonts licence).</p>
+  <ul id="credits-list"></ul>
+  <div class="buttons"><button class="gold" id="credits-close">Close</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script src="credits.js"></script>
+<script src="gear.js"></script>
+<script src="art.js"></script>
+<script src="designs.js"></script>
+<script src="core.js"></script>
+<script src="ir.js"></script>
+<script src="notes.js"></script>
+<script src="ctrlexp.js"></script>
+<script src="mics.js"></script>
+<script src="cabsim.js"></script>
+<script src="session.js"></script>
+<script src="files.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[package]
+name = "hsm-ampero-mini-editor-desktop"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# its own workspace: the rest of the editor builds without Tauri
+[workspace]
+
+[[bin]]
+name = "hsm-editor"
+path = "src/main.rs"
+
+[dependencies]
+hsm-device = { path = "../device" }
+serde_json = "1"
+tauri = { version = "2", features = ["custom-protocol"] }
+# the system's own "save as" window for backups
+tauri-plugin-dialog = "2"
+
+[build-dependencies]
+tauri-build = "2"
+
+[features]
+# reports what the window shows and never touches a pedal; for checking a build
+selftest = []
+
+[profile.release]
+strip = true
+lto = "thin"

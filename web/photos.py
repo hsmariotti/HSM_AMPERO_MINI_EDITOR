@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Real photos of the gear the models are based on, all from Wikimedia Commons under free
+licences. This file is the list (with what the credits page needs); it downloads nothing by
+itself. Author and licence as shown on each file's page on 2026-12-14."""
+# key: (file on Commons, author, licence)
+PHOTOS = {
+    "ts808": ("Ibanez TS808 Tube Screamer (48588080527) (cropped).jpg", "Guitar Chalk", "CC BY 2.0"),
+    "bigmuff": ("Electro-Harmonix Big Muff Pi (Russian Sovtek version).jpg", "Sander van Malssen", "CC BY-SA 2.0"),
+    "fuzzface": ("Dallas Arbiter Fuzz Face.jpg", "sploshette", "CC BY 2.0"),
+    "tonebender": ("1966 VOX TONE BENDER FUZZ.jpg", "sploshette", "CC BY 2.0"),
+    "rat": ("ProCo RAT Distortion Pedal (2015-04-21 by David Hilowitz).jpg", "David Hilowitz", "CC BY 2.0"),
+    "guvnor": ("Marshall Guv'nor plus.jpg", "CLI", "CC BY-SA 4.0"),
+    "bluesbreaker": ("Marshall BB-2.JPG", "Pallerti", "CC BY-SA 3.0"),
+    "bd2": ("Boss BD-2 Blues Driver.jpg", "Kuriosatempel", "CC BY-SA 4.0"),
+    "phase90": ("MXR M-101 Phase 90 (Box logo without LED).jpg", "Roadside Guitars and others", "CC BY-SA 3.0"),
+    "univibe": ("Shin-ei Uni-Vibe (1968), Jimi Hendrix, EMP Museum (clean).jpg", "see the file page", "CC BY-SA 3.0"),
+    "crybaby": ("Cry Baby wah-wah.png", "Massimo Barbieri", "CC BY-SA 3.0"),
+    "re201": ("RE201 Face.JPG", "Bdjames", "Public domain"),
+    "echoplex": ("Maestro Echoplex EP-2.jpg", "evan p. cordes", "CC BY 2.0"),
+    "deluxe": ("Fender1953Deluxe.jpg", "Johnny Bgood123", "CC BY-SA 3.0 de"),
+    "bassman": ("Bassman15.JPG", "The Interior", "CC BY-SA 3.0"),
+    "twin": ("Fender Twin Reverb Blonde.jpg", "Paulus 2", "CC BY-SA 4.0"),
+    "princeton": ("Fender Princeton 1974.jpg", "Bubba73", "CC BY-SA 3.0"),
+    "ac30": ("VOX AC30 Twin.jpg", "Karl Jonsson", "CC BY 2.0"),
+    "jc120": ("Roland Jazz Chorus JC-120 - channel 2 control panel.jpg", "Skimel", "CC BY-SA 4.0"),
+    "plexi": ("Marshall 1959 Super Lead 100 Reissue Front.jpg", "Roadside Guitars", "CC BY-SA 2.0"),
+    "jcm800": ("Marshall JCM 800 model 2205 on Bench for bias adjustment (2009-05-21 04.40.54 by Roadside Guitars).jpg", "Roadside Guitars", "CC BY-SA 2.0"),
+    "jcm900": ("Marshall JCM900 4100 + 1960A Lead - Simokitazawa MOSAIC, 2013-11-23 20.00.09 (by Junya Ogura).jpg", "Junya Ogura", "CC BY-SA 2.0"),
+    "rectifier": ("Mesa Boogie Dual Rectifier Tremoverb 100w Head.jpg", "ArtBrom", "CC BY-SA 2.0"),
+    "soldano": ("Soldano Decatone+SLO100.jpg", "fvancini", "CC BY 2.0"),
+    "peavey": ("Peavey 6505 amp (cropped).jpg", "fvancini", "CC BY 2.0"),
+    "svt": ("Ampeg SVT-350H + Classic SVT-410HLF.jpg", "Massygo", "CC BY 2.0"),
+    "b15": ("Ampeg Portaflex B-15N.JPG", "Madlee", "Public domain"),
+    "engl": ("Engl Gigmaster E315.jpg", "Dirk-X", "CC BY-SA 4.0"),
+    "bogner": ("Bogner Shiva Amp by MusicTales 02.jpg", "Serg Childed", "CC BY-SA 4.0"),
+    "hiwatt": ("Hiwatt Model DR103 100W Guitar Amplifier.jpg", "Oneparadigm", "CC BY-SA 4.0"),
+    "dreadnought": ("Yamaha FG403S Dreadnought Style Acoustic Guitar (2002).jpg", "Housing Works Thrift Shops", "CC BY-SA 2.0"),
+    "jumbo": ("Guild jumbo acoustic guitar - Round Body (2014-01-24 18.11.00 by Dave Parker).jpg", "Dave Parker", "CC BY 2.0"),
+    "classical": ("Classical Guitar two views.jpg", "Martin Möller", "CC BY-SA 2.0 de"),
+    "mandolin": ("Mandolin mf.jpg", "Monfee", "CC BY-SA 4.0"),
+    "doublebass": ("AGK bass1 full.jpg", "AndrewKepert", "CC BY-SA 3.0"),
+}

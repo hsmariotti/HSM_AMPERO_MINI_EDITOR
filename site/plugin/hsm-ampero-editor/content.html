@@ -1,0 +1,293 @@
+<!-- wp:html -->
+<style>
+.hsm-fab{position:fixed;right:0;top:56%;z-index:999;margin:0;font-family:"Noto Sans",sans-serif}
+.hsm-fab summary{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;background:#fdb813;color:#131923;border-radius:10px 0 0 10px;box-shadow:0 6px 24px rgba(0,0,0,.45);cursor:pointer;font-weight:700;font-size:15px;list-style:none}
+.hsm-fab summary::-webkit-details-marker{display:none}
+.hsm-fab-icon{font-size:28px;line-height:1}
+.hsm-fab-panel{position:absolute;right:12px;bottom:66px;width:min(290px,calc(100vw - 40px));box-sizing:border-box;padding:20px;background:#131923;border:2px solid #fdb813;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.6);text-align:center}
+.hsm-fab-panel p{margin:0 0 14px;color:#fff;font-size:15px;line-height:1.5}
+.hsm-fab-panel form{margin:0}
+.hsm-fab .hsm-fab-panel button.hsm-button{width:100%;cursor:pointer;background:#fdb813;color:#131923}
+@media (max-width:1360px){.hsm-fab summary{width:52px;height:52px;padding:0;justify-content:center}.hsm-fab-label{display:none}}
+</style>
+<details class="hsm-fab">
+<summary aria-label="Buy me a coffee"><span class="hsm-fab-icon" aria-hidden="true">&#9749;</span><span class="hsm-fab-label">Buy me a coffee</span></summary>
+<div class="hsm-fab-panel">
+<p><strong>Buy me a coffee</strong><br>and support my work</p>
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+<input type="hidden" name="cmd" value="_donations">
+<input type="hidden" name="business" value="your-paypal-address@example.com">
+<input type="hidden" name="item_name" value="Buy me a coffee - HSM Studio">
+<input type="hidden" name="no_shipping" value="1">
+<button type="submit" class="hsm-button">Donate with PayPal</button>
+</form>
+</div>
+</details>
+<!-- /wp:html -->
+<!-- wp:html -->
+<style>body.hsm-studio-page .site-main>article.page{padding-left:0;padding-right:0}
+body.hsm-studio-page{background:#131923 url(/wp-content/uploads/2022/12/bg-001-free-img.png) center center repeat}
+body.hsm-studio-page .site-content,body.hsm-studio-page article,body.hsm-studio-page .hsm-alt,body.hsm-studio-page .hsm-patcher{background:transparent}
+body.hsm-studio-page .hsm-section{border-top:1px solid #2f3742}
+body.hsm-studio-page .hsm-hero,body.hsm-studio-page .hsm-notice,body.hsm-studio-page .hsm-sums{border-top:0}
+body.hsm-studio-page .hsm-logo{mix-blend-mode:lighten}</style>
+<!-- /wp:html -->
+<!-- wp:html -->
+<div class="hsm-section hsm-hero">
+<div class="hsm-inner">
+<img class="hsm-logo" src="{{PLUGIN}}/assets/hsm-studio-logo.webp" alt="HSM Studio logo" width="1819" height="664">
+<h1>HSM Ampero Mini Editor</h1>
+<p class="hsm-lead">A free, unofficial editor for the <strong>Hotone Ampero Mini</strong>, in your browser or on your computer.
+Build presets on a big screen: every amp, cabinet and effect drawn on its own, a cabinet with a microphone you drag
+around, <strong>scenes</strong>, CTRL/EXP, backups, and every setting of <strong>HSM STUDIO</strong>. It works with Hotone&rsquo;s
+official firmware and with HSM STUDIO.</p>
+<p class="hsm-actions">
+<a class="hsm-button" href="{{APP}}">Use it in your browser</a>
+<a class="hsm-button hsm-ghost" href="#download">Download the app</a>
+<a class="hsm-button hsm-ghost" href="#tour">See what it does</a>
+<a class="hsm-button hsm-ghost" href="https://github.com/hsmariotti/HSM_AMPERO_MINI_EDITOR" target="_blank" rel="noopener">Source on GitHub</a>
+</p>
+<div class="hsm-heroshot hsm-big"><img src="{{PLUGIN}}/assets/editor-presets.webp?v=100" alt="HSM Ampero Mini Editor showing a preset with scenes, nine effect blocks and the settings of the selected pedal" width="1600" height="1044"><p><small>The editor, connected to a simulated pedal. These are screenshots of the program, not photographs.</small></p></div>
+</div>
+</div>
+<!-- /wp:html -->
+<!-- wp:html -->
+<div class="hsm-section hsm-notice">
+<div class="hsm-inner">
+<p><strong>HSM Ampero Mini Editor is free, unofficial software.</strong> It writes presets and settings to your pedal, so
+make a backup first (the editor does it in one click). This project is not affiliated with, endorsed by or supported by
+Hotone.<br><br>
+<strong>Disclaimer: you use this software entirely at your own risk. HSM Studio and the author accept no responsibility
+or liability for any damage to your pedal or other equipment, lost presets or data, or malfunction caused by using it.</strong></p>
+</div>
+</div>
+<!-- /wp:html -->
+<!-- wp:html -->
+<div class="hsm-section hsm-alt" id="download">
+<div class="hsm-inner">
+<h2>Get the editor</h2>
+<p>Two ways, the same editor. <strong>Close Hotone&rsquo;s Ampero Editor first</strong>: only one program can talk to the pedal at a time.</p>
+<div class="hsm-downloads">
+<div class="hsm-card">
+<h3>In your browser</h3>
+<p>Nothing to install. Plug the pedal in with a USB cable and allow MIDI access when the browser asks.</p>
+<p><a class="hsm-button" href="{{APP}}">Open the editor</a></p>
+<p class="hsm-small">Chrome, Edge, Firefox or Opera, on Windows, Mac or Linux. Safari cannot talk to USB MIDI.</p>
+</div>
+<div class="hsm-card">
+<h3>On your computer</h3>
+<p>An app of its own that works without internet.</p>
+<p><a class="hsm-button" href="{{PLUGIN}}/app/downloads/{{MAC_FILE}}" download>Download for macOS</a>
+<span class="hsm-soon">Windows: coming soon</span>
+<span class="hsm-soon">Linux: coming soon</span></p>
+<p class="hsm-small">macOS app for Apple Silicon, {{MAC_SIZE}}. First start: open the app once, then allow it in System Settings &rsaquo; Privacy &amp; Security.</p>
+</div>
+</div>
+<h3>What you need</h3>
+<ul>
+<li>An <strong>Ampero Mini</strong> connected by USB.</li>
+<li><strong>Hotone&rsquo;s Ampero Editor</strong>, installed once on the computer. The effect list comes from one of its own files
+(<code>algorithm_50.xml</code>), read on your computer. The app finds it by itself; in the browser you choose that file once and the browser
+remembers it. Nothing from Hotone is included in this project and nothing is uploaded.</li>
+</ul>
+<h3>Which firmware</h3>
+<div class="hsm-table"><table><thead><tr><th>Firmware on the pedal</th><th>Presets, edits, backup and import</th><th>Scenes and the HSM STUDIO settings</th></tr></thead><tbody>
+<tr><td>Hotone official V2.2</td><td>yes</td><td>no</td></tr>
+<tr><td>HSM STUDIO v1.0</td><td>yes (importing clears the scenes of the imported positions)</td><td>no</td></tr>
+<tr><td>HSM STUDIO v1.1</td><td>yes (scenes travel with a backup)</td><td>yes</td></tr>
+</tbody></table></div>
+<p class="hsm-small">Need v1.1? Build it on the <a href="{{FIRMWARE}}">firmware page</a>. v1.1 is v1.0 plus the USB commands that this editor uses; nothing changes on the pedal itself.</p>
+</div>
+</div>
+<!-- /wp:html -->
+<!-- wp:html -->
+<div class="hsm-section" id="how">
+<div class="hsm-inner">
+<h2>How it works</h2>
+<ol class="hsm-steps">
+<li><strong>Close Hotone&rsquo;s Ampero Editor</strong> and plug the pedal into the computer with a USB cable.</li>
+<li><strong>Open the editor</strong>, in the browser or the app. In the browser, allow MIDI access when it asks.</li>
+<li><strong>Pick a preset</strong> on the left, a block in the chain, and turn something. The pedal answers at once, so what you hear is what you are editing.
+Nothing is stored in the pedal until you press <strong>Save</strong>.</li>
+<li><strong>Save</strong> writes the preset to its own place; <strong>Save to&hellip;</strong> puts a copy in another place.</li>
+<li>Before anything big, open <strong>Backup</strong> and press <strong>Back up now</strong>.</li>
+</ol>
+</div>
+</div>
+<!-- /wp:html -->
+<!-- wp:html -->
+<div class="hsm-section hsm-alt" id="tour">
+<div class="hsm-inner">
+<h2>A look around</h2>
+<p class="hsm-small">Every screen on this page is the editor itself, connected to a simulated pedal with demo presets. The photos of real gear
+inside it are free-licence pictures from Wikimedia Commons, credited under <em>Credits</em> in the editor.</p>
+<h3>All nine blocks of a preset, in one place</h3>
+<p>The whole chain is in front of you: <strong>FX1, FX2, AMP, NR, CAB, EQ, FX3, DLY and RVB</strong>. Click a block to edit it, switch it on and off with its footswitch,
+and <strong>drag blocks to change their order</strong>. The preset&rsquo;s name, BPM, volume and a <strong>TAP</strong> button are above the chain.</p>
+<div class="hsm-feature hsm-wide hsm-rev">
+<div>
+<h3>Find an effect by name, or by the gear it is based on</h3>
+<p><strong>Change model</strong> opens every model of the block as a card. Search by the model&rsquo;s name or by the real gear it was inspired by, and the
+model changes on the pedal as you choose it.</p>
+</div>
+<div class="hsm-pics">
+<figure><img src="{{PLUGIN}}/assets/editor-models.webp?v=100" alt="The list of amp models, each drawn on its own, with a search box" width="1600" height="1044" loading="lazy"><figcaption>The amp models</figcaption></figure>
+</div>
+</div>
+<h3>Amps drawn like amps</h3>
+<p>Each amp gets its own panel: knobs with the printed numbers, the colour of the front, the lamp. Your own Sound Clone captures get a plain panel with the name of the file.
+Double-click any number to type the exact value.</p>
+<div class="hsm-shots">
+<figure><img src="{{PLUGIN}}/assets/editor-amp-brown.webp?v=100" alt="Editor with the Baseman Bright amp panel selected" width="1600" height="1044" loading="lazy"><figcaption>A clean amp with a brown panel</figcaption></figure>
+<figure><img src="{{PLUGIN}}/assets/editor-amp-gold.webp?v=100" alt="Editor with the Marshell 900 amp panel selected" width="1600" height="1044" loading="lazy"><figcaption>A high-gain amp with a black and gold panel</figcaption></figure>
+</div>
+<div class="hsm-feature hsm-wide">
+<div>
+<h3>A cabinet with a microphone you can move</h3>
+<p>The CAB screen draws the speaker from the front and from the side, and <strong>the microphone is a handle you drag</strong>: in the front view for X and Y, in the side view for Z. The three <strong>position faders</strong> follow, each tilted the way it moves the microphone.
+Pick the <strong>microphone type</strong> on the left: a drawing shows which kind it is, and the microphone it is based on.</p>
+<p>Low cut, high cut and volume are below the faders.</p>
+</div>
+<div class="hsm-pics">
+<figure><img src="{{PLUGIN}}/assets/editor-cab-mic.webp?v=100" alt="The CAB screen with a draggable microphone over the speaker, the position faders and the microphone type list" width="1600" height="1044" loading="lazy"><figcaption>CAB: drag the microphone</figcaption></figure>
+</div>
+</div>
+<h3>Pedals, equalisers, delays and reverbs</h3>
+<p>Every pedal gets a face in its own colours, with knobs and switches for its settings. Equalisers get real faders.</p>
+<div class="hsm-shots">
+<figure><img src="{{PLUGIN}}/assets/editor-delay-pedal.webp?v=100" alt="A delay pedal with mix, feedback and time knobs and sync and trail switches" width="1600" height="1044" loading="lazy"><figcaption>A delay</figcaption></figure>
+<figure><img src="{{PLUGIN}}/assets/editor-eq.webp?v=100" alt="A five-band equaliser with faders and a volume knob" width="1600" height="1044" loading="lazy"><figcaption>An equaliser</figcaption></figure>
+</div>
+<div class="hsm-feature hsm-wide hsm-rev">
+<div>
+<h3>Scenes (HSM STUDIO v1.1)</h3>
+<p>Create, name, colour, copy and clear the <strong>BASE scene and three more</strong> of each preset, and edit each one: switch blocks and turn knobs while a scene is selected and the changes belong to that scene.
+It is the same scene system the pedal has on its own screen, now on a big one, and the scenes of a preset travel with its backup.</p>
+</div>
+<div class="hsm-pics">
+<figure><img src="{{PLUGIN}}/assets/editor-scenes.webp?v=100" alt="The editor with scene 2, named SOLO, selected, with its name, colour, copy and remove controls" width="1600" height="1044" loading="lazy"><figcaption>Editing a scene</figcaption></figure>
+</div>
+</div>
+<div class="hsm-feature hsm-wide">
+<div>
+<h3>CTRL / EXP</h3>
+<p>A window like Hotone&rsquo;s own: what each of the three <strong>CTRL</strong> switches controls, the <strong>Quick Access</strong> parameters, and the four targets of the
+<strong>expression pedal</strong> with their ranges and curves.</p>
+</div>
+<div class="hsm-pics">
+<figure><img src="{{PLUGIN}}/assets/editor-ctrl-exp.webp?v=100" alt="The CTRL/EXP window with the CTRL targets of the preset" width="1600" height="1044" loading="lazy"><figcaption>CTRL Settings</figcaption></figure>
+</div>
+</div>
+<div class="hsm-feature hsm-wide hsm-rev">
+<div>
+<h3>Everything HSM STUDIO adds, from the computer (v1.1)</h3>
+<p>The <strong>Global</strong> tab holds the EXP/FS jack mode (including LATCH), <strong>SCENE SWITCH</strong>, <strong>FS2 HOLD</strong>, the colours of the footswitch LEDs,
+how the active LED and the tap tempo light look, global or per-preset tap tempo, the <strong>global EQ</strong> and the screen theme.</p>
+</div>
+<div class="hsm-pics">
+<figure><img src="{{PLUGIN}}/assets/editor-global.webp?v=100" alt="The Global tab with the EXP/FS settings, the LED colours, the global EQ and the screen themes" width="1600" height="926" loading="lazy"><figcaption>The Global tab</figcaption></figure>
+</div>
+</div>
+<div class="hsm-feature hsm-wide">
+<div>
+<h3>Back up and put back</h3>
+<p><strong>Back up now</strong> saves all 99 user presets in one file of yours, with their scenes if the pedal runs HSM STUDIO v1.1. <strong>Import</strong> reads a backup and lets you
+tick the presets to put back. Nothing changes in the pedal until you confirm.</p>
+<p>You choose where the file goes; browsers without a save dialog use their Downloads folder.</p>
+</div>
+<div class="hsm-pics">
+<figure><img src="{{PLUGIN}}/assets/editor-backup.webp?v=100" alt="The Backup tab with Back up now and Import" width="1600" height="390" loading="lazy"><figcaption>The Backup tab</figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+<!-- /wp:html -->
+<!-- wp:html -->
+<div class="hsm-section" id="what">
+<div class="hsm-inner">
+<h2>What it makes possible</h2>
+<div class="hsm-grid">
+<div class="hsm-card"><h3>Edit on a big screen</h3><p>Reorder the chain by dragging, type exact values, search the models, and hear each change as you make it.</p></div>
+<div class="hsm-card"><h3>Move presets around</h3><p>Save a preset to any other place, and back up or restore the whole pedal in a file you keep.</p></div>
+<div class="hsm-card"><h3>Scenes without the pedal&rsquo;s screen</h3><p>Build the four scenes of a song at the computer, with names and colours, and keep them in your backups.</p></div>
+<div class="hsm-card"><h3>HSM STUDIO from the computer</h3><p>LATCH, SCENE SWITCH, FS2 HOLD, LED colours, global tap tempo and the global EQ, without going through the pedal&rsquo;s menus.</p></div>
+<div class="hsm-card"><h3>Place the microphone</h3><p>See and drag where the microphone sits in front of the speaker instead of guessing at three numbers.</p></div>
+<div class="hsm-card"><h3>Hotone&rsquo;s editor keeps working</h3><p>Nothing here replaces it. Use either one, one at a time.</p></div>
+</div>
+</div>
+</div>
+<!-- /wp:html -->
+<!-- wp:html -->
+<div class="hsm-section hsm-alt">
+<div class="hsm-inner">
+<h2>Frequently asked questions</h2>
+<details><summary>Do I need the HSM STUDIO firmware?</summary>
+<p>No. With Hotone&rsquo;s official V2.2 you can edit presets, back them up and put them back, and use CTRL/EXP. Scenes and the HSM STUDIO settings need <strong>HSM STUDIO v1.1</strong>.</p></details>
+<details><summary>Can I use it with Hotone&rsquo;s Ampero Editor?</summary>
+<p>Yes, but one at a time: close one before you open the other. Both can read the same pedal and the same presets.</p></details>
+<details><summary>Does it change the firmware?</summary>
+<p>No. It reads and writes presets and settings with the same USB messages as Hotone&rsquo;s editor, plus a few of its own that only HSM STUDIO v1.1 understands.</p></details>
+<details><summary>Does it send anything over the internet?</summary>
+<p>No. The editor at <code>/hsm-editor/app/</code> runs entirely in your browser, loads no third-party scripts or fonts and sets no cookies, and the app works offline.
+Your presets and backups stay on your computer.</p></details>
+<details><summary>Has it been tested on a real pedal?</summary>
+<p>On the author&rsquo;s Ampero Mini with HSM STUDIO v1.1: reading presets, live edits, saving a preset to another place, and backing up and restoring presets with their scenes.
+Other screens, such as CTRL/EXP and the new CAB and AMP views, have so far been checked only against the simulated pedal. Back up before you write anything.</p></details>
+<details><summary>Can I load my own IRs and NAM captures?</summary>
+<p>Not in this version: the <em>IRs &amp; NAM</em> tab is switched off. Use Hotone&rsquo;s Ampero Editor for that. Your captures and IRs show in the editor by the name of the file.</p></details>
+<details><summary>Why do the screenshots say &ldquo;Simulated&rdquo;?</summary>
+<p>They were taken with a simulated pedal, so that no one&rsquo;s presets appear on this page.</p></details>
+<details><summary>When will there be a Windows or Linux app?</summary>
+<p>They are planned. The browser version works on Windows and Linux today, and the source is on GitHub.</p></details>
+<details><summary>Is it free?</summary>
+<p>Yes, for non-commercial use. It may not be sold or included in any product or paid service.</p></details>
+<details><summary>I found a problem. Where do I report it?</summary>
+<p>Open an issue on <a href="https://github.com/hsmariotti/HSM_AMPERO_MINI_EDITOR/issues" target="_blank" rel="noopener">GitHub</a>.</p></details>
+</div>
+</div>
+<!-- /wp:html -->
+<!-- wp:html -->
+<div class="hsm-section">
+<div class="hsm-inner">
+<h2>Also from HSM Studio</h2>
+<p><strong>HSM STUDIO custom firmware</strong> for the Ampero Mini: scenes, a new screen theme, LATCH mode, global tap tempo, global EQ and footswitch LEDs in the colours you choose.
+<a href="{{FIRMWARE}}">See the firmware and build it</a>.</p>
+</div>
+</div>
+<!-- /wp:html -->
+<!-- wp:html -->
+<div class="hsm-section hsm-coffee">
+<div class="hsm-inner">
+<h2>Buy me a coffee and support my work</h2>
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+<input type="hidden" name="cmd" value="_donations">
+<input type="hidden" name="business" value="your-paypal-address@example.com">
+<input type="hidden" name="item_name" value="Buy me a coffee - HSM Studio">
+<input type="hidden" name="no_shipping" value="1">
+<p><button type="submit" class="hsm-button">&#9749; Buy me a coffee with PayPal</button></p>
+</form>
+</div>
+</div>
+<!-- /wp:html -->
+<!-- wp:html -->
+<div class="hsm-section">
+<div class="hsm-inner">
+<h2>HSM Studio</h2>
+<p>HSM Studio is the music side of <a href="https://hsmdesign.tech/">HSM Design</a>, where I work as a web
+designer and developer. Need a website for your band, studio or business?
+<a href="https://hsmdesign.tech/">Get to know HSM Design</a>.</p>
+</div>
+</div>
+<!-- /wp:html -->
+<!-- wp:html -->
+<div class="hsm-section hsm-legal">
+<div class="hsm-inner">
+<p>HSM Ampero Mini Editor is an independent program by HSM Studio. Hotone and Ampero are trademarks of their owner; other brand names appear only to say which gear inspired a model.
+The editor talks to the pedal with the USB MIDI messages that Hotone documents in its public source repository
+(<a href="https://github.com/hotonelabs/AmperoMini" target="_blank" rel="noopener">hotonelabs/AmperoMini</a>). It contains no Hotone firmware, pictures or data: the list of effects is read
+from your own Ampero Editor installation. Source:
+<a href="https://github.com/hsmariotti/HSM_AMPERO_MINI_EDITOR" target="_blank" rel="noopener">GitHub</a>. Supplied as is, without any warranty.</p>
+<p><a href="{{LICENSE}}" target="_blank" rel="noopener">Licence text</a></p>
+</div>
+</div>
+<!-- /wp:html -->

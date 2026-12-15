@@ -1,0 +1,10 @@
+[package]
+name = "hsm-device"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+hsm-proto = { path = "../proto" }
+hsm-session = { path = "../session" }
+midir = "0.11"

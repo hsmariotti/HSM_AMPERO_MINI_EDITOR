@@ -1,0 +1,11 @@
+[package]
+name = "hsm-ampero-mini-editor"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+hsm-proto = { path = "../proto" }
+hsm-device = { path = "../device" }
+hsm-session = { path = "../session" }
+eframe = "0.38"

@@ -1,0 +1,48 @@
+HSM STUDIO NON-COMMERCIAL LICENSE
+For HSM Ampero Mini Editor
+
+Copyright (c) 2026 HSM Studio (hsmariotti). All rights reserved except as stated below.
+
+This is a short custom licence. It is not an open-source licence under the Open Source
+Definition: it allows free, non-commercial use only.
+
+1. Permission
+
+You may use, copy, study, modify and share this software ("the Software"), in source or
+binary form, free of charge, for non-commercial purposes only. "Non-commercial" means not
+primarily intended for commercial advantage or monetary compensation.
+
+2. What you may not do
+
+You may not sell the Software or a modified version of it, charge for access to it, or
+include it in any product or paid service.
+
+3. Conditions
+
+(a) Keep this licence and the copyright notice with every copy.
+(b) Say clearly what you changed in a modified version, and do not present it as the work
+    or the official release of HSM Studio.
+(c) Share modified versions under these same terms.
+
+4. Other people's material
+
+Some files are not covered by this licence and keep their own terms:
+
+* the photographs in web/assets/gear (Wikimedia Commons; authors and licences in CREDITS.md);
+* the Noto Sans typeface (SIL Open Font License 1.1);
+* the libraries listed in the Cargo.lock files, which are used under their own licences.
+
+The Software contains no firmware, picture or other data of Hotone Audio Co., Ltd. Hotone and
+Ampero are trademarks of their owner. Other brand names appear only to say which gear inspired
+a model. The Software is unofficial: it is not made, endorsed or supported by Hotone.
+
+5. No warranty, no liability
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. It writes presets and settings
+to a pedal. You use it entirely at your own risk. HSM Studio and the author accept no
+responsibility or liability for any damage to your pedal or other equipment, lost presets or
+data, malfunction or loss of warranty caused by using the Software.
+
+6. Ending
+
+If you break these terms, your permission ends. Permission is given again when you stop.
