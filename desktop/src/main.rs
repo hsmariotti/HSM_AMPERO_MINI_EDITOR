@@ -54,6 +54,11 @@ fn midi_open(app: AppHandle, midi: State<'_, Midi>) -> Result<(), String> {
     let opened = usb(app);
     *slot = Some(opened.map_err(|e| match e {
         Error::NotFound => "notfound".to_string(),
+        // Linux talks to USB MIDI through ALSA's sequencer: say what to do when it is not there
+        #[cfg(target_os = "linux")]
+        Error::Connection(_) => "MIDI is not available: the ALSA sequencer could not be opened. \
+            Try `sudo modprobe snd-seq` and check that your user is in the audio group."
+            .to_string(),
         other => other.to_string(),
     })?);
     Ok(())
@@ -88,7 +93,8 @@ fn read_catalog() -> Option<Vec<u8>> {
     } else if cfg!(windows) {
         PathBuf::from(std::env::var_os("PROGRAMDATA")?).join("Hotone/Ampero Editor/File")
     } else {
-        return None;
+        // no official editor exists for Linux: a copy the user keeps in the editor's own folder
+        home().join(".config/hsm-ampero-editor")
     };
     std::fs::read(folder.join("algorithm_50.xml")).ok()
 }

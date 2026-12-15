@@ -34,8 +34,8 @@ and Hotone's own Ampero Editor keeps working: **open one at a time**.
 
 * **In the browser:** <https://hsmdesign.tech/hsm-editor/app/>. Chrome, Edge, Firefox or Opera (they have Web MIDI; Safari does not).
   Allow MIDI access when the browser asks.
-* **As an app:** the macOS (Apple Silicon) app is on the [project page](https://hsmdesign.tech/hsm-editor/). Windows and Linux builds are
-  planned; the code is the same, see *Build it yourself*.
+* **As an app:** the macOS (Apple Silicon) and Linux (64-bit Intel/AMD) apps are on the [project page](https://hsmdesign.tech/hsm-editor/).
+  A Windows build is planned; the code is the same, see *Build it yourself*.
 * **You need Hotone's Ampero Editor installed once.** The names of the effects come from one of its own files, `algorithm_50.xml`,
   which is read on your computer and never uploaded. The app finds it by itself; in the browser, drop a copy of that file on the editor
   once and the browser remembers it. **Nothing from Hotone is part of this repository.**
@@ -59,7 +59,7 @@ Backups are plain text, one `.hsmbackup` file at a time, and an existing file is
   and importing and restoring presets with their scenes. Not everything has been tried on hardware: the CTRL/EXP window, the new CAB and AMP
   views and restoring all 99 presets at once have not.
 * Not done: the **IRs & NAM** tab (switched off: use Hotone's editor for IRs and Sound Clone captures), the factory global settings
-  (input, outputs, brightness, USB), Windows and Linux builds.
+  (input, outputs, brightness, USB), a Windows build.
 
 **It writes to your pedal. Make a backup first, and use it at your own risk.**
 
@@ -76,6 +76,7 @@ The headings use the Edo typeface, which cannot be redistributed: see [CREDITS.m
 
 ```bash
 python3 -I -B desktop/bundle_mac.py   # the macOS app and its zip, in dist/ (desktop/ is a Tauri app: elsewhere, run cargo build --release inside it)
+python3 -I -B desktop/bundle_linux.py # the Linux app (64-bit Intel/AMD) and its .tar.gz, built in Docker (Ubuntu 22.04), in dist/
 python3 -I -B site/make_plugin.py     # the WordPress plugin of the project page, in dist/
 ```
 

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=HSM Ampero Mini Editor
+Comment=Free, unofficial editor for the Hotone Ampero Mini
+Exec=@EXEC@
+Icon=hsm-ampero-mini-editor
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+StartupWMClass=hsm-ampero-mini-editor

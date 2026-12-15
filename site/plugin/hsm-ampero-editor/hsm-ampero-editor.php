@@ -2,14 +2,14 @@
 /**
  * Plugin Name: HSM Studio - Ampero Mini Editor
  * Description: Serves the Ampero Mini editor at /hsm-editor/app/ (runs in the visitor's browser), offers the desktop app for download, and styles the page at /hsm-editor/.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: HSM Studio
  * License: HSM Studio Non-Commercial License (see LICENSE.txt)
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HSM_EDITOR_VERSION', '1.0.0' );
+define( 'HSM_EDITOR_VERSION', '1.1.0' );
 define( 'HSM_EDITOR_URL', plugin_dir_url( __FILE__ ) );
 
 /*

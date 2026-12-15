@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds dist/hsm-ampero-editor.zip, the WordPress plugin that serves the editor at
-/hsm-editor/app/ and styles the page at /hsm-editor/. Run web/build.sh first; run desktop/bundle_mac.py to include the Mac app."""
+/hsm-editor/app/ and styles the page at /hsm-editor/. Run web/build.sh first; run desktop/bundle_mac.py and desktop/bundle_linux.py to include the apps."""
 import json
 import os
 import shutil
@@ -13,6 +13,7 @@ ROOT = os.path.join(HERE, "..")
 NAME = "hsm-ampero-editor"
 DIST = os.path.join(ROOT, "dist")
 MAC = "HSM-Ampero-Mini-Editor-mac-apple-silicon.zip"
+LINUX = "HSM-Ampero-Mini-Editor-linux-x86_64.tar.gz"
 
 
 def main():
@@ -34,13 +35,18 @@ def main():
             for file in sorted(files):
                 path = os.path.join(folder, file)
                 archive.write(path, NAME + "/app/" + os.path.relpath(path, os.path.join(DIST, "web")))
+        latest = {"mac": None, "windows": None, "linux": None}
         mac = os.path.join(DIST, "downloads", MAC)
         if os.path.exists(mac):
-            latest = {"mac": {"name": MAC, "about": "Apple Silicon, %.0f MB" % (os.path.getsize(mac) / 1e6),
-                              "firstStart": "First start on macOS: open the app once, then allow it in "
-                                            "System Settings, Privacy & Security."},
-                      "windows": None, "linux": None}
+            latest["mac"] = {"name": MAC, "about": "Apple Silicon, %.0f MB" % (os.path.getsize(mac) / 1e6),
+                             "firstStart": "First start on macOS: open the app once, then allow it in "
+                                           "System Settings, Privacy & Security."}
             archive.write(mac, NAME + "/app/downloads/" + MAC)
+        linux = os.path.join(DIST, "downloads", LINUX)
+        if os.path.exists(linux):
+            latest["linux"] = {"name": LINUX, "about": "64-bit Intel/AMD, %.0f MB" % (os.path.getsize(linux) / 1e6)}
+            archive.write(linux, NAME + "/app/downloads/" + LINUX)
+        if any(latest.values()):
             archive.writestr(NAME + "/app/downloads/latest.json", json.dumps(latest, indent=1))
         names = archive.namelist()
     forbidden = [n for n in names if n.lower().endswith((".xml", ".hsmbackup", ".bin", ".env"))]
