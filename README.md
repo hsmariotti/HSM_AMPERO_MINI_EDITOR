@@ -55,9 +55,9 @@ Backups are plain text, one `.hsmbackup` file at a time, and an existing file is
 ## Status
 
 * Tested against a **simulated pedal** (the firmware's own MIDI code running in an emulator): the whole session, every screen.
-* Tested on the author's **real Ampero Mini with HSM STUDIO v1.1**: reading presets, live edits, saving a preset to another place,
-  and importing and restoring presets with their scenes. Not everything has been tried on hardware: the CTRL/EXP window, the new CAB and AMP
-  views and restoring all 99 presets at once have not.
+* Tested by the author on a **real Ampero Mini with HSM STUDIO v1.1**, and everything worked: reading presets, live edits, saving a preset to
+  another place, the CTRL/EXP window, the CAB and AMP views, and importing and restoring presets with their scenes, including all 99 presets at once.
+  The Linux app has so far only been run in a test environment (a container with a virtual screen), not on a Linux desktop with a pedal.
 * Not done: the **IRs & NAM** tab (switched off: use Hotone's editor for IRs and Sound Clone captures), the factory global settings
   (input, outputs, brightness, USB), a Windows build.
 
