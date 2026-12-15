@@ -1,0 +1,11 @@
+target/
+dist/
+.DS_Store
+web/core.wasm
+web/assets/fonts/edo.ttf
+desktop/gen/
+*.hsmbackup
+*.xml
+*.bin
+.env
+__pycache__/
