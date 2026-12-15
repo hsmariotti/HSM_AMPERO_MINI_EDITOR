@@ -1,0 +1,12 @@
+[package]
+name = "hsm-web-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+hsm-proto = { path = "../proto" }
+hsm-session = { path = "../session" }
